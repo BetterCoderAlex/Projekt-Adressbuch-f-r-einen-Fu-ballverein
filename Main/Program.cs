@@ -8,6 +8,7 @@
 // History: 	 04.11.2026 Testing Player Base (BCA)
 // History:      11.11.2026 Testing the Sponsors Base (BCA)
 // History:      18.11.2026 Testing the File Writing (BCA)
+// History:      25.11.2026 Branched from Main to test User inputs (BCA)
 // =========================================================
 using Library;
 using System.Text;
@@ -16,6 +17,47 @@ public class Programtest1
 {
     public static int Main(string[] args)
     {
+
+        bool exit = false;
+
+        // Options to navigate through the Addressbook
+        // E for Exit; H for Help; At to Add a Trainer; As to Add a Sponsor;
+        // Ap to Add a Player; Pp to Print all Players; Ps to Print all Sponsors;
+        // Pt to Print all Trainers; Rt to remove a trainer; Rs to remove a sponsor;
+        // Rp to remove a player
+        string[] Options = {"E", "H", "At", "As", "Ap", "Pp", "Ps", "Pt", "Rp", "Rs", "Rt"};
+        string choosenOption;
+
+        System.Console.WriteLine("================");
+        System.Console.WriteLine("   Adressbuch   ");
+        System.Console.WriteLine("================");
+
+        while (exit == false)
+        {
+            System.Console.WriteLine("\nWas möchtest du tun? (H für help): ");
+            choosenOption = Console.ReadLine();
+
+            if(choosenOption == Options[1])
+            {
+                System.Console.WriteLine(
+                    "H -- Help\n" +
+                    "E -- Exit Apllication\n" +
+                    "At -- Add a Trainer\n" +
+                    "Ap -- Add a Player\n" +
+                    "As -- Add a Sponsor\n" +
+                    "Rt -- Remove a Trainer\n" +
+                    "Rp -- Remove a Player\n" +
+                    "Rs -- Remove a Sponsor\n" +
+                    "Pt -- Print the Trainer List\n" +
+                    "Pp -- Print the Player List\n" +
+                    "Ps -- Print the Sponsors List" 
+                );
+            }
+            if(choosenOption == Options[0])
+            {
+                exit = true;
+            }
+        }  
         // path to where the information gets saved
         string path_p = "../Vereinskontakte/Players.txt";
         string path_s = "../Vereinskontakte/Sponsors.txt";
@@ -54,7 +96,7 @@ public class Programtest1
         trainer_1.Adresse = "Straße Muster 91";
         trainer_1.PLZ = "8364";
         trainer_1.Telefonnummer = "+43 664 7654312";
-        
+
         Trainer trainer_2 = new Trainer("Eva", "Teichtal");
         trainer_2.Adresse = "Baumweg 12";
         trainer_2.PLZ = "1982";
@@ -77,7 +119,7 @@ public class Programtest1
             "Telefonnummer".PadRight(15)
             );
 
-        foreach(Trainer t in trainers)
+        foreach (Trainer t in trainers)
         {
             text_t.AppendLine(
                 $"{t.TrainerID}".PadRight(12) +
@@ -102,7 +144,8 @@ public class Programtest1
 
         text_s.AppendLine();
 
-        foreach (Sponsors s in sponsors){
+        foreach (Sponsors s in sponsors)
+        {
             text_s.AppendLine(
                 $"{s.SponsorID.ToString().PadRight(11)}" +
                 $"{s.getFirmenname().PadRight(15)}" +
@@ -124,9 +167,9 @@ public class Programtest1
             "Adresse"
         );
 
-            text_p.AppendLine();
+        text_p.AppendLine();
 
-        foreach(Player player in players)
+        foreach (Player player in players)
         {
             text_p.AppendLine(
                 $"{player.SpielerID.ToString().PadRight(11)}" +
@@ -136,13 +179,13 @@ public class Programtest1
                 $"{(player.PLZ ?? "-").PadRight(8)}" +
                 $"{player.Adresse ?? "-"}"
             );
-                text_p.AppendLine();
+            text_p.AppendLine();
         }
-        
+
         File.WriteAllText(path_p, text_p.ToString());
         File.WriteAllText(path_s, text_s.ToString());
         File.WriteAllText(path_t, text_t.ToString());
         return 0;
     }
-    
+
 }
