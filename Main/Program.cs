@@ -51,7 +51,7 @@ public class Programtest1
         sponsors.Add(Reifeisen);
 
         Trainer trainer_1 = new Trainer("Adolf", "Brückler");
-        trainer_1.Adresse = "Straße Muster 91375";
+        trainer_1.Adresse = "Straße Muster 91";
         trainer_1.PLZ = "8364";
         trainer_1.Telefonnummer = "+43 664 7654312";
         
@@ -60,7 +60,35 @@ public class Programtest1
         trainer_2.PLZ = "1982";
         trainer_2.Email = "eva.teichtal@example.com";
 
+        List<Trainer> trainers = new();
+
+        trainers.Add(trainer_1);
+        trainers.Add(trainer_2);
+
         var text_t = new StringBuilder();
+
+        text_t.AppendLine(
+            "TrainerID".PadRight(12) +
+            "Vorname".PadRight(15) +
+            "Nachname".PadRight(18) +
+            "Adresse".PadRight(18) +
+            "PLZ".PadRight(8) +
+            "Email".PadRight(20) +
+            "Telefonnummer".PadRight(15)
+            );
+
+        foreach(Trainer t in trainers)
+        {
+            text_t.AppendLine(
+                $"{t.TrainerID}".PadRight(12) +
+                $"{t.getVorname()}".PadRight(15) +
+                $"{t.getNachname()}".PadRight(18) +
+                $"{t.Adresse}".PadRight(18) +
+                $"{t.PLZ}".PadRight(8) +
+                $"{t.Email}".PadRight(20) +
+                $"{t.Telefonnummer}".PadRight(15)
+            );
+        }
 
         var text_s = new StringBuilder();
 
@@ -113,6 +141,7 @@ public class Programtest1
         
         File.WriteAllText(path_p, text_p.ToString());
         File.WriteAllText(path_s, text_s.ToString());
+        File.WriteAllText(path_t, text_t.ToString());
         return 0;
     }
     

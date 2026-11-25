@@ -5,7 +5,7 @@
 // Autor:    	 BetterCoderAlex
 // Erstellt:     04.11.2026
 // 
-// History: 	 04.11.2026 Grundbaustein des Spielers
+// History: 	 04.11.2026 Base for the Players
 // =========================================================
 
 namespace Library;

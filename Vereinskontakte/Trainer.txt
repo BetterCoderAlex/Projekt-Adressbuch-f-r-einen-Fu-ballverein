@@ -1,0 +1,3 @@
+TrainerID   Vorname        Nachname          Adresse           PLZ     Email               Telefonnummer  
+1           Adolf          Brückler          Straße Muster 91  8364                        +43 664 7654312
+1           Eva            Teichtal          Baumweg 12        1982    eva.teichtal@example.com               
