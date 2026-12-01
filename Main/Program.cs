@@ -107,7 +107,7 @@ public class Programtest1
                 $"{s.SponsorID.ToString().PadRight(11)}" +
                 $"{s.getFirmenname().PadRight(15)}" +
                 $"{s.getFirmenEmail().PadRight(25)}" +
-                $"{s.firmenAdresse.PadRight(20)}" +
+                $"{(s.firmenAdresse ?? "-").PadRight(20)}" +
                 $"{s.firmenPLZ}"
             );
             text_s.AppendLine();
