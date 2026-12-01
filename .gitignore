@@ -1,0 +1,35 @@
+# Allow only project source, documentation, and SQLite data by default.
+*
+!*/
+
+# C# project and solution metadata needed to restore and build the code.
+!*.csproj
+!*.sln
+!*.slnx
+!Directory.Build.props
+!Directory.Build.targets
+!global.json
+!NuGet.Config
+
+# Allowed project files: C#, Blazor/Razor, its CSS/JS assets, Markdown, SQLite.
+!*.cs
+!*.razor
+!*.css
+!*.js
+!*.md
+!*.db
+!*.sqlite
+!*.sqlite3
+!*.db3
+
+# Keep Git configuration files.
+!.gitignore
+!**/.gitignore
+
+# Never track generated build output or transient SQLite journal files.
+**/bin/
+**/obj/
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal
