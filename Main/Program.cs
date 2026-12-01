@@ -53,9 +53,49 @@ public class Programtest1
                     "Ps -- Print the Sponsors List" 
                 );
             }
-            if(choosenOption == Options[0])
+            if(choosenOption == Options[0]) // Exit
             {
                 exit = true;
+            }
+            else if (choosenOption == Options[1]) // Help
+            {
+                
+            }
+            else if (choosenOption == Options[2]) // Add Trainer
+            {
+                
+            }
+            else if (choosenOption == Options[3]) // Add Sponsor
+            {
+                
+            }
+            else if (choosenOption == Options[4]) // Add Player
+            {
+                
+            }
+            else if (choosenOption == Options[5]) // Print Players
+            {
+                
+            }
+            else if (choosenOption == Options[6]) // Print Sponsors
+            {
+                
+            }
+            else if (choosenOption == Options[7]) // Print Trainers
+            {
+                
+            }
+            else if (choosenOption == Options[8]) // Remove 
+                    {
+                
+            }
+            else if (choosenOption == Options[9]) // 
+            {
+                
+            }
+            else if (choosenOption == Options[10]) // 
+            {
+                
             }
         }  
         // path to where the information gets saved
