@@ -1,10 +1,16 @@
 {
   "version": 2,
-  "dgSpecHash": "/FkKPvT9gpU=",
+  "dgSpecHash": "QX17+mBnUQM=",
   "success": true,
-  "projectFilePath": "/home/alex/School/3AHIT/ITP Praxis/Projekt-Adressbuch-f-r-einen-Fu-ballverein/Library/Library.csproj",
+  "projectFilePath": "C:\\Users\\Ich\\OneDrive - HTL Weiz\\Dokumente\\HTL Weiz\\3AHIT\\ITP2\\Projekt-Adressbuch-f-r-einen-Fu-ballverein\\Library\\Library.csproj",
   "expectedPackageFiles": [
-    "/home/alex/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.13/microsoft.aspnetcore.app.ref.10.0.13.nupkg.sha512"
+    "C:\\Users\\Ich\\.nuget\\packages\\microsoft.data.sqlite\\11.0.0\\microsoft.data.sqlite.11.0.0.nupkg.sha512",
+    "C:\\Users\\Ich\\.nuget\\packages\\microsoft.data.sqlite.core\\11.0.0\\microsoft.data.sqlite.core.11.0.0.nupkg.sha512",
+    "C:\\Users\\Ich\\.nuget\\packages\\sqlite\\3.53.4\\sqlite.3.53.4.nupkg.sha512",
+    "C:\\Users\\Ich\\.nuget\\packages\\sqlitepclraw.bundle_e_sqlite3\\3.0.5\\sqlitepclraw.bundle_e_sqlite3.3.0.5.nupkg.sha512",
+    "C:\\Users\\Ich\\.nuget\\packages\\sqlitepclraw.config.e_sqlite3\\3.0.5\\sqlitepclraw.config.e_sqlite3.3.0.5.nupkg.sha512",
+    "C:\\Users\\Ich\\.nuget\\packages\\sqlitepclraw.core\\3.0.5\\sqlitepclraw.core.3.0.5.nupkg.sha512",
+    "C:\\Users\\Ich\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\3.0.5\\sqlitepclraw.provider.e_sqlite3.3.0.5.nupkg.sha512"
   ],
   "logs": []
 }

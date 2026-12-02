@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/home/alex/School/3AHIT/ITP Praxis/Projekt-Adressbuch-f-r-einen-Fu-ballverein/Library/Library.csproj": {}
+    "C:\\Users\\Ich\\OneDrive - HTL Weiz\\Dokumente\\HTL Weiz\\3AHIT\\ITP2\\Projekt-Adressbuch-f-r-einen-Fu-ballverein\\Library\\Library.csproj": {}
   },
   "projects": {
-    "/home/alex/School/3AHIT/ITP Praxis/Projekt-Adressbuch-f-r-einen-Fu-ballverein/Library/Library.csproj": {
+    "C:\\Users\\Ich\\OneDrive - HTL Weiz\\Dokumente\\HTL Weiz\\3AHIT\\ITP2\\Projekt-Adressbuch-f-r-einen-Fu-ballverein\\Library\\Library.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/alex/School/3AHIT/ITP Praxis/Projekt-Adressbuch-f-r-einen-Fu-ballverein/Library/Library.csproj",
+        "projectUniqueName": "C:\\Users\\Ich\\OneDrive - HTL Weiz\\Dokumente\\HTL Weiz\\3AHIT\\ITP2\\Projekt-Adressbuch-f-r-einen-Fu-ballverein\\Library\\Library.csproj",
         "projectName": "Library",
-        "projectPath": "/home/alex/School/3AHIT/ITP Praxis/Projekt-Adressbuch-f-r-einen-Fu-ballverein/Library/Library.csproj",
-        "packagesPath": "/home/alex/.nuget/packages/",
-        "outputPath": "/home/alex/School/3AHIT/ITP Praxis/Projekt-Adressbuch-f-r-einen-Fu-ballverein/Library/obj/",
+        "projectPath": "C:\\Users\\Ich\\OneDrive - HTL Weiz\\Dokumente\\HTL Weiz\\3AHIT\\ITP2\\Projekt-Adressbuch-f-r-einen-Fu-ballverein\\Library\\Library.csproj",
+        "packagesPath": "C:\\Users\\Ich\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Ich\\OneDrive - HTL Weiz\\Dokumente\\HTL Weiz\\3AHIT\\ITP2\\Projekt-Adressbuch-f-r-einen-Fu-ballverein\\Library\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/alex/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\Ich\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -24,6 +24,7 @@
         },
         "frameworks": {
           "net10.0": {
+            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -38,11 +39,18 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[11.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -54,18 +62,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[10.0.13, 10.0.13]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.113/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

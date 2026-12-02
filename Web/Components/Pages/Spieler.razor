@@ -1,0 +1,48 @@
+@page "/spieler"
+@inject PlayerRepository Repo
+
+<h3>Spieler</h3>
+
+<EditForm Model="neu" OnValidSubmit="Hinzufuegen">
+    <InputText @bind-Value="neu.Vorname" placeholder="Vorname" />
+    <InputText @bind-Value="neu.Nachname" placeholder="Nachname" />
+    <InputText @bind-Value="neu.Adresse" placeholder="Adresse" />
+    <InputText @bind-Value="neu.PLZ" placeholder="PLZ" />
+    <InputText @bind-Value="neu.Rückennummer" placeholder="Nr." />
+    <button type="submit">Hinzufügen</button>
+</EditForm>
+
+<table>
+    <tr><th>ID</th><th>Name</th><th>Nr.</th><th>PLZ</th><th>Adresse</th><th></th></tr>
+    @foreach (var p in spieler)
+    {
+        <tr>
+            <td>@p.SpielerID</td>
+            <td>@p.Vorname @p.Nachname</td>
+            <td>@p.Rückennummer</td>
+            <td>@p.PLZ</td>
+            <td>@p.Adresse</td>
+            <td><button @onclick="() => Loeschen(p.SpielerID)">Löschen</button></td>
+        </tr>
+    }
+</table>
+
+@code {
+    private List<Player> spieler = new();
+    private Player neu = new();
+
+    protected override void OnInitialized() => spieler = Repo.GetAll();
+
+    private void Hinzufuegen()
+    {
+        Repo.Add(neu);
+        neu = new Player();
+        spieler = Repo.GetAll();
+    }
+
+    private void Loeschen(int id)
+    {
+        Repo.Delete(id);
+        spieler = Repo.GetAll();
+    }
+}

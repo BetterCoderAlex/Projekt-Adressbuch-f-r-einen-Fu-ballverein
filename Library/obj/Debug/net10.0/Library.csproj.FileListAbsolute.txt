@@ -22,3 +22,16 @@ C:/Users/erikw/OneDrive - HTL Weiz/Desktop/ITP2 Flotte Flitzer GmbH/Back_FrontEN
 /home/alex/School/3AHIT/ITP Praxis/Projekt-Adressbuch-f-r-einen-Fu-ballverein/Library/obj/Debug/net10.0/refint/Library.dll
 /home/alex/School/3AHIT/ITP Praxis/Projekt-Adressbuch-f-r-einen-Fu-ballverein/Library/obj/Debug/net10.0/Library.pdb
 /home/alex/School/3AHIT/ITP Praxis/Projekt-Adressbuch-f-r-einen-Fu-ballverein/Library/obj/Debug/net10.0/ref/Library.dll
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\bin\Debug\net10.0\Library.deps.json
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\bin\Debug\net10.0\Library.dll
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\bin\Debug\net10.0\Library.pdb
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\Library.csproj.AssemblyReference.cache
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\Library.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\Library.AssemblyInfoInputs.cache
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\Library.AssemblyInfo.cs
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\Library.csproj.CoreCompileInputs.cache
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\Library.sourcelink.json
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\Library.dll
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\refint\Library.dll
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\Library.pdb
+C:\Users\Ich\OneDrive - HTL Weiz\Dokumente\HTL Weiz\3AHIT\ITP2\Projekt-Adressbuch-f-r-einen-Fu-ballverein\Library\obj\Debug\net10.0\ref\Library.dll
