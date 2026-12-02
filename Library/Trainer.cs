@@ -17,7 +17,7 @@ public class Trainer
     private string? _PLZ;
     private string? _email;
     private string? _telefonnummer;
-    private int nächsteTrainerID = 1;
+    private static int nächsteTrainerID = 1;
     public int TrainerID{get;}
 
     public Trainer(string Vorname, string Nachname){
