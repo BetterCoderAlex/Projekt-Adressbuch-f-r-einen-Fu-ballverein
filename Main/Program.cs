@@ -9,17 +9,18 @@
 // History:      11.11.2026 Testing the Sponsors Base (BCA)
 // History:      18.11.2026 Testing the File Writing (BCA)
 // History:      25.11.2026 Branched from Main to test User inputs (BCA)
+// History:      02.12.2026 Starting too build the loop for the User Interactions; to add / remove players etc (BCA)
 // =========================================================
 using Library;
 using System.Text;
 
-public class Programtest1
+public class Program1
 {
     public static int Main(string[] args)
     {
 
         bool exit = false;
-
+    
         // Options to navigate through the Addressbook
         // E for Exit; H for Help; At to Add a Trainer; As to Add a Sponsor;
         // Ap to Add a Player; Pp to Print all Players; Ps to Print all Sponsors;
@@ -57,13 +58,21 @@ public class Programtest1
             {
                 exit = true;
             }
-            else if (choosenOption == Options[1]) // Help
-            {
-                
-            }
             else if (choosenOption == Options[2]) // Add Trainer
             {
-                
+                System.Console.WriteLine("Vorname des Trainers: ");
+                string vorname = Console.ReadLine() ?? "";
+
+                System.Console.WriteLine("Nachname des Trainers: ");
+                string nachname = Console.ReadLine() ?? "";
+
+                System.Console.WriteLine("Adresse des Trainers: ");
+                string adresse = Console.ReadLine() ?? "";
+
+                System.Console.WriteLine("PLZ des Trainers: ");
+                string PLZ = Console.ReadLine() ?? "";
+
+                System.Console.WriteLine("");
             }
             else if (choosenOption == Options[3]) // Add Sponsor
             {
@@ -85,15 +94,15 @@ public class Programtest1
             {
                 
             }
-            else if (choosenOption == Options[8]) // Remove 
+            else if (choosenOption == Options[8]) // Remove Player
                     {
                 
             }
-            else if (choosenOption == Options[9]) // 
+            else if (choosenOption == Options[9]) // Remove Sponsor
             {
                 
             }
-            else if (choosenOption == Options[10]) // 
+            else if (choosenOption == Options[10]) // Remove Trainer
             {
                 
             }
