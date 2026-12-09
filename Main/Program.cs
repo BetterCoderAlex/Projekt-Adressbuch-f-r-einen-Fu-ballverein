@@ -10,19 +10,210 @@
 // History:      18.11.2026 Testing the File Writing (BCA)
 // History:      25.11.2026 Branched from Main to test User inputs (BCA)
 // History:      01.12.2026 Starting too build the loop for the User Interactions; to add / remove players etc (BCA)
-// History:      02.12.2026 Implementing all the functions of for the Trianers in the loop (BCA)        
+// History:      02.12.2026 Implementing all the functions for the Trainers in the loop (BCA)   
+// History:      09.12.2026 Implementing all the functions for the Players in the loop (BCA)
 // =========================================================
 using Library;
 using System.Text;
 
 public class Program1
 {
+
+    private static void LoadPlayers(string path, List<Player> players)
+    {
+        if (!File.Exists(path))
+        {
+            return;
+        }
+
+        string[] lines = File.ReadAllLines(path);
+
+        // Zeile 1 ist die Überschrift. Das alte Dateiformat hatte feste Spaltenbreiten;
+        // das neue Format verwendet | als Trennzeichen.
+        for (int i = 1; i < lines.Length; i++)
+        {
+            string line = lines[i];
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                continue;
+            }
+
+            string[] fields;
+            if (line.Contains('|'))
+            {
+                fields = line.Split('|');
+            }
+            else
+            {
+                string GetPart(int start, int length) =>
+                    line.Length > start
+                        ? line.Substring(start, Math.Min(length, line.Length - start)).Trim()
+                        : string.Empty;
+
+                fields = new[]
+                {
+                    GetPart(0, 11),  // SpielerID
+                    GetPart(11, 15), // Vorname
+                    GetPart(26, 17), // Nachname
+                    GetPart(43, 15), // Rückennummer
+                    GetPart(58, 8),  // PLZ
+                    GetPart(66, line.Length), // Adresse
+                    string.Empty     // Im alten Format gab es keine Telefonnummer
+                };
+            }
+
+            if (fields.Length < 7 || !int.TryParse(fields[0], out int id))
+            {
+                continue;
+            }
+
+            var player = new Player(id, fields[1], fields[2])
+            {
+                Rückennummer = fields[3],
+                PLZ = fields[4],
+                Adresse = fields[5],
+                Telefonnummer = fields[6]
+            };
+
+            players.Add(player);
+        }
+
+        // Migriert beim ersten Laden das alte Tabellenformat ins neue Format.
+        SavePlayers(path, players);
+    }
+
+    private static void SavePlayers(string path, List<Player> players)
+    {
+        var lines = new List<string>
+        {
+            "SpielerID|Vorname|Nachname|Rückennummer|PLZ|Adresse|Telefonnummer"
+        };
+
+        foreach (Player player in players)
+        {
+            lines.Add(string.Join("|",
+                player.SpielerID,
+                player.GetVorname(),
+                player.GetNachname(),
+                player.Rückennummer ?? string.Empty,
+                player.PLZ,
+                player.Adresse ?? string.Empty,
+                player.Telefonnummer ?? string.Empty
+            ));
+        }
+
+        string? directory = Path.GetDirectoryName(path);
+        if (!string.IsNullOrEmpty(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        File.WriteAllLines(path, lines);
+    }
+
+    private static void LoadTrainers(string path, List<Trainer> trainers)
+    {
+        if (!File.Exists(path))
+        {
+            return;
+        }
+
+        string[] lines = File.ReadAllLines(path);
+
+        // Das alte Trainer-Dateiformat hatte feste Spaltenbreiten;
+        // das neue Format verwendet | als Trennzeichen.
+        for (int i = 1; i < lines.Length; i++)
+        {
+            string line = lines[i];
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                continue;
+            }
+
+            string[] fields;
+            if (line.Contains('|'))
+            {
+                fields = line.Split('|');
+            }
+            else
+            {
+                string GetPart(int start, int length) =>
+                    line.Length > start
+                        ? line.Substring(start, Math.Min(length, line.Length - start)).Trim()
+                        : string.Empty;
+
+                fields = new[]
+                {
+                    GetPart(0, 12),  // TrainerID
+                    GetPart(12, 15), // Vorname
+                    GetPart(27, 18), // Nachname
+                    GetPart(45, 18), // Adresse
+                    GetPart(63, 8),  // PLZ
+                    GetPart(71, 20), // Email
+                    GetPart(91, line.Length) // Telefonnummer
+                };
+            }
+
+            if (fields.Length < 7 || !int.TryParse(fields[0], out int id))
+            {
+                continue;
+            }
+
+            var trainer = new Trainer(id, fields[1], fields[2])
+            {
+                Adresse = fields[3],
+                PLZ = fields[4],
+                Email = fields[5],
+                Telefonnummer = fields[6]
+            };
+
+            trainers.Add(trainer);
+        }
+
+        // Migriert beim ersten Laden das alte Tabellenformat ins neue Format.
+        SaveTrainers(path, trainers);
+    }
+
+    private static void SaveTrainers(string path, List<Trainer> trainers)
+    {
+        var lines = new List<string>
+        {
+            "TrainerID|Vorname|Nachname|Adresse|PLZ|Email|Telefonnummer"
+        };
+
+        foreach (Trainer trainer in trainers)
+        {
+            lines.Add(string.Join("|",
+                trainer.TrainerID,
+                trainer.getVorname(),
+                trainer.getNachname(),
+                trainer.Adresse ?? string.Empty,
+                trainer.PLZ,
+                trainer.Email ?? string.Empty,
+                trainer.Telefonnummer ?? string.Empty
+            ));
+        }
+
+        string? directory = Path.GetDirectoryName(path);
+        if (!string.IsNullOrEmpty(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        File.WriteAllLines(path, lines);
+    }
+
+
     public static int Main(string[] args)
     {
         // paths for the StringWriters
-        string path_p = "../Vereinskontakte/Players.txt";
+        string path_p = Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory, "../../../../Vereinskontakte/Players.txt")
+        );
         string path_s = "../Vereinskontakte/Sponsors.txt";
-        string path_t = "../Vereinskontakte/Trainer.txt";
+        string path_t = Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory, "../../../../Vereinskontakte/Trainer.txt")
+        );
 
         bool exit = false;
 
@@ -34,9 +225,11 @@ public class Program1
         string[] Options = { "E", "H", "At", "As", "Ap", "Pp", "Ps", "Pt", "Rp", "Rs", "Rt" };
         string choosenOption = string.Empty;
         List<Trainer> trainers = new();
+        List<Player> players = new();
+        LoadTrainers(path_t, trainers);
+        LoadPlayers(path_p, players);
 
         var text_s = new StringBuilder(); //in eine Schleife versetzen
-        var text_p = new StringBuilder(); // ^
 
         System.Console.WriteLine("================");
         System.Console.WriteLine("   Adressbuch   ");
@@ -70,30 +263,31 @@ public class Program1
             else if (choosenOption == Options[2]) // Add Trainer
             {
                 System.Console.WriteLine("Vorname des Trainers: ");
-                string vorname = Console.ReadLine() ?? "";
+                string trainerVorname = Console.ReadLine() ?? "";
 
                 System.Console.WriteLine("Nachname des Trainers: ");
-                string nachname = Console.ReadLine() ?? "";
+                string trainerNachname = Console.ReadLine() ?? "";
 
                 System.Console.WriteLine("Adresse des Trainers: ");
-                string adresse = Console.ReadLine() ?? "";
+                string trainerAdresse = Console.ReadLine() ?? "";
 
                 System.Console.WriteLine("PLZ des Trainers: ");
-                string PLZ = Console.ReadLine() ?? "";
+                string trainerPLZ = Console.ReadLine() ?? "";
 
                 System.Console.WriteLine("Email-Adresse des Trainers: ");
-                string emailAdresse = Console.ReadLine() ?? "";
+                string trainerEmailAdresse = Console.ReadLine() ?? "";
 
                 System.Console.WriteLine("Telefonnummer des Trainers: ");
-                string telefonummer = Console.ReadLine() ?? "";
+                string trainerTelefonnummer = Console.ReadLine() ?? "";
 
-                Trainer newTrainer = new Trainer(vorname, nachname);
-                newTrainer.Adresse = adresse;
-                newTrainer.PLZ = PLZ;
-                newTrainer.Email = emailAdresse;
-                newTrainer.Telefonnummer = telefonummer;
+                Trainer newTrainer = new Trainer(trainerVorname, trainerNachname);
+                newTrainer.Adresse = trainerAdresse;
+                newTrainer.PLZ = trainerPLZ;
+                newTrainer.Email = trainerEmailAdresse;
+                newTrainer.Telefonnummer = trainerTelefonnummer;
 
                 trainers.Add(newTrainer);
+                SaveTrainers(path_t, trainers);
 
             }
             else if (choosenOption == Options[3]) // Add Sponsor
@@ -102,11 +296,36 @@ public class Program1
             }
             else if (choosenOption == Options[4]) // Add Player
             {
+                System.Console.WriteLine("Vorname des Spielers: ");
+                string playerVorname = Console.ReadLine() ?? "";
 
+                System.Console.WriteLine("Nachname des Spielers: ");
+                string playerNachname = Console.ReadLine() ?? "";
+
+                System.Console.WriteLine("Adresse des Spielers: ");
+                string playerAdresse = Console.ReadLine() ?? "";
+
+                System.Console.WriteLine("PLZ des Spielers: ");
+                string playerPLZ = Console.ReadLine() ?? "";
+
+                System.Console.WriteLine("Telefonnummer des Spielers");
+                string playerTelefonnummer = Console.ReadLine() ?? "";
+
+                System.Console.WriteLine("Rückennummer des Spielers: ");
+                string playerRückkennummer = Console.ReadLine() ?? "";
+
+                Player newPlayer = new Player(playerVorname, playerNachname);
+                newPlayer.Adresse = playerAdresse;
+                newPlayer.PLZ = playerPLZ;
+                newPlayer.Telefonnummer = playerTelefonnummer;
+                newPlayer.Rückennummer = playerRückkennummer;
+
+                players.Add(newPlayer);
+                SavePlayers(path_p, players);
             }
             else if (choosenOption == Options[5]) // Print Players in a seperate File
             {
-
+                SavePlayers(path_p, players);
             }
             else if (choosenOption == Options[6]) // Print Sponsors in a seperate File
             {
@@ -114,35 +333,28 @@ public class Program1
             }
             else if (choosenOption == Options[7]) // Print Trainers in a seperate File
             {
-                // String builder for Trainer.txt with a formated header
-                var text_t = new StringBuilder();
-                text_t.AppendLine(
-                    "TrainerID".PadRight(12) +
-                    "Vorname".PadRight(15) +
-                    "Nachname".PadRight(18) +
-                    "Adresse".PadRight(18) +
-                    "PLZ".PadRight(8) +
-                    "Email".PadRight(20) +
-                    "Telefonnummer".PadRight(15)
-                    );
-        
-                foreach (Trainer t in trainers)
-                {
-                    text_t.AppendLine(
-                        $"{t.TrainerID}".PadRight(12) +
-                        $"{t.getVorname()}".PadRight(15) +
-                        $"{t.getNachname()}".PadRight(18) +
-                        $"{t.Adresse}".PadRight(18) +
-                        $"{t.PLZ}".PadRight(8) +
-                        $"{t.Email}".PadRight(20) +
-                        $"{t.Telefonnummer}".PadRight(15)
-                    );
-                }
-                File.WriteAllText(path_t, text_t.ToString());
+                SaveTrainers(path_t, trainers);
             }
             else if (choosenOption == Options[8]) // Remove Player
             {
+                System.Console.WriteLine("ID des Spielers der entfernt werden soll");
+                string playerID = Console.ReadLine();
+                if (int.TryParse(playerID, out int parsedPlayerID))
+                {
+                    int anzahlEntfernt = players.RemoveAll(
+                    p => p.SpielerID == parsedPlayerID
+                    );
 
+                    if (anzahlEntfernt > 0)
+                    {
+                        SavePlayers(path_p, players);
+                    }
+
+                    if (anzahlEntfernt == 0)
+                    {
+                        System.Console.WriteLine("kein Spieler mit dieser ID gefunden");
+                    }
+                }
             }
             else if (choosenOption == Options[9]) // Remove Sponsor
             {
@@ -158,6 +370,11 @@ public class Program1
                     t => t.TrainerID == parsedTrainerID
                     );
 
+                    if (anzahlEntfernt > 0)
+                    {
+                        SaveTrainers(path_t, trainers);
+                    }
+
                     if (anzahlEntfernt == 0)
                     {
                         System.Console.WriteLine("kein Trainer mit dieser ID gefunden");
@@ -165,24 +382,6 @@ public class Program1
                 }
             }
         }
-
-
-        // Player are created here
-        Player player_1 = new Player("Alexander", "Preinsberger");
-        player_1.Adresse = "Musterstraße 123";
-        player_1.PLZ = "8224";
-        player_1.Rückennummer = "10";
-        player_1.Telefonnummer = "+43 664 12345678";
-
-        Player player_2 = new Player("Nikolai", "Andrejek");
-        player_2.Adresse = "Musterstraße 321";
-        player_2.PLZ = "8243";
-        player_2.Rückennummer = "11";
-        player_2.Telefonnummer = "+43 664 21345678";
-
-        List<Player> players = new();
-        players.Add(player_1);
-        players.Add(player_2);
 
         Sponsors Knapp = new Sponsors("Knapp", "kin.office@knapp.com");
         Knapp.firmenAdresse = "Günter-Knapp-Straße 5-7";
@@ -195,12 +394,6 @@ public class Program1
         List<Sponsors> sponsors = new();
         sponsors.Add(Knapp);
         sponsors.Add(Reifeisen);
-
-
-
-
-
-
 
         text_s.AppendLine(
             "SponsorID".PadRight(11) +
@@ -224,33 +417,6 @@ public class Program1
             text_s.AppendLine();
         }
 
-
-
-        text_p.AppendLine(
-            "SpielerID".PadRight(11) +
-            "Vorname".PadRight(15) +
-            "Nachname".PadRight(17) +
-            "Rückennummer".PadRight(15) +
-            "PLZ".PadRight(8) +
-            "Adresse"
-        );
-
-        text_p.AppendLine();
-
-        foreach (Player player in players)
-        {
-            text_p.AppendLine(
-                $"{player.SpielerID.ToString().PadRight(11)}" +
-                $"{(player.GetVorname() ?? "-").PadRight(15)}" +
-                $"{(player.GetNachname() ?? "-").PadRight(17)}" +
-                $"{(player.Rückennummer ?? "-").PadRight(15)}" +
-                $"{(player.PLZ ?? "-").PadRight(8)}" +
-                $"{player.Adresse ?? "-"}"
-            );
-            text_p.AppendLine();
-        }
-
-        File.WriteAllText(path_p, text_p.ToString());
         File.WriteAllText(path_s, text_s.ToString());
 
         return 0;

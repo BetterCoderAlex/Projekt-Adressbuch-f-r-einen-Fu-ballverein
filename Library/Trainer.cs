@@ -20,10 +20,21 @@ public class Trainer
     private static int nächsteTrainerID = 1;
     public int TrainerID{get;}
 
-    public Trainer(string Vorname, string Nachname){
+    public Trainer(string Vorname, string Nachname)
+        : this(nächsteTrainerID, Vorname, Nachname)
+    {
+    }
+
+    public Trainer(int trainerID, string Vorname, string Nachname)
+    {
         this._vorname = Vorname;
         this._nachname = Nachname;
-        TrainerID = nächsteTrainerID++;
+        TrainerID = trainerID;
+
+        if (nächsteTrainerID <= trainerID)
+        {
+            nächsteTrainerID = trainerID + 1;
+        }
     }
 
     public string getVorname()

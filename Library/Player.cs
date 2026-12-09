@@ -14,18 +14,28 @@ public class Player
 {
     private string _vorname;
     private string _nachname;
-    private string ? _adresse;
-    private string ? _telefonnummer;
-    private string ? _PLZ;
-    private string ? _rückennummer;
+    private string? _adresse;
+    private string? _telefonnummer;
+    private string? _PLZ;
+    private string? _rückennummer;
     private static int nächsteSpielerID = 1;
 
-    public int SpielerID{get;}
+    public int SpielerID { get; }
     public Player(string Vorname, string Nachname)
-    {   
+    : this(nächsteSpielerID, Vorname, Nachname)
+    {
+    }
+
+    public Player(int spielerID, string Vorname, string Nachname)
+    {
         _vorname = Vorname;
         _nachname = Nachname;
-        SpielerID = nächsteSpielerID++;
+        SpielerID = spielerID;
+
+        if (nächsteSpielerID <= spielerID)
+        {
+            nächsteSpielerID = spielerID + 1;
+        }
     }
 
     public string GetVorname()
@@ -37,7 +47,8 @@ public class Player
         return this._nachname;
     }
 
-    public string ? Adresse {
+    public string? Adresse
+    {
         get
         {
             if (_adresse == null)
@@ -51,7 +62,7 @@ public class Player
             _adresse = value;
         }
     }
-    public string ? Telefonnummer
+    public string? Telefonnummer
     {
         get
         {
@@ -63,7 +74,7 @@ public class Player
         }
         set
         {
-            _telefonnummer = value;  
+            _telefonnummer = value;
         }
     }
     public string PLZ
@@ -78,11 +89,11 @@ public class Player
         }
         set
         {
-            
+
             _PLZ = value;
         }
     }
-    public string ? Rückennummer
+    public string? Rückennummer
     {
         get
         {
