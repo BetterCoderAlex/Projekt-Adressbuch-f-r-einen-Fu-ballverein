@@ -178,17 +178,29 @@ public class Program1
     {
         var lines = new List<string>
         {
-            "TrainerID|Vorname|Nachname|Adresse|PLZ|Email|Telefonnummer"
+            "TrainerID".PadRight(12) + 
+            "|".PadRight(2) + 
+            "Vorname".PadRight(15) + 
+            "|".PadRight(2) + 
+            "Nachname".PadRight(15) + 
+            "|".PadRight(2) + 
+            "Adresse".PadRight(18) + 
+            "|".PadRight(2) + 
+            "PLZ".PadRight(6) + 
+            "|".PadRight(2) + 
+            "Email".PadRight(18) + 
+            "|".PadRight(2) + 
+            "Telefonnummer".PadRight(15)
         };
 
         foreach (Trainer trainer in trainers)
         {
             lines.Add(string.Join("|",
-                trainer.TrainerID,
-                trainer.getVorname(),
-                trainer.getNachname(),
+                $"{trainer.TrainerID}".PadRight(12),
+                $"{trainer.getVorname()}".PadRight(15),
+                $"{trainer.getNachname()}".PadRight(15),
                 trainer.Adresse ?? string.Empty,
-                trainer.PLZ,
+                $"{trainer.PLZ}".PadRight(6),
                 trainer.Email ?? string.Empty,
                 trainer.Telefonnummer ?? string.Empty
             ));
